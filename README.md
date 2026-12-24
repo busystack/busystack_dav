@@ -12,18 +12,34 @@ Pure Dart DAV transport and protocol operations. Public libraries are `busystack
 
 `NextcloudLoginFlowV2` provides only protocol mechanics: trusted launch/poll destinations, bounded polling, cancellation and returned server/loginName/appPassword. Applications own browser presentation, secure credential storage and account coordination. Nextcloud contacts subsequently use proper CardDAV discovery.
 
+## Installation
+
+Add the Git dependency to your application's `pubspec.yaml`:
+
+```yaml
+dependencies:
+  busystack_dav:
+    git:
+      url: https://github.com/busystack/busystack_dav.git
+      tag_pattern: v{{version}}
+    version: ^0.1.0
+```
+
+Run `dart pub get` (or `flutter pub get`) and commit the consumer lockfile.
+Use `pub get --enforce-lockfile` in CI. Dart Pub records the resolved release commit.
+
+## Development
+
 ```
 dart pub get --enforce-lockfile
+dart pub get --offline --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test example
 dart analyze
 dart test
 dart run example/main.dart
 ```
 
-Requires Dart 3.13.4; XML is 7.0.1. Copied BusyMax XML 6.6.1 behavior was ported inside this package; donor resolutions were not changed. See BusyCards' donor map, regression tests and streaming measurements. BusyFiles file-specific IDs, checksums, permissions, chunking, OCS/share/trash/version operations remain in BusyFiles. Existing apps have not adopted these APIs in Milestone 1.
-
-The reproducible local source release contains all four new sibling targets. Future publication can use exact hosted versions of this same package without adding packages; nothing is published here. Apache-2.0, with donor attribution in NOTICE.
-
+Use Dart 3.14.0 for release verification. Licensed under Apache-2.0. See NOTICE for donor attribution.
 
 Transport adapters may implement `DavRequestNotDispatchedException` only when
 an enforcement boundary proves that no HTTP bytes were transmitted. The
@@ -31,3 +47,5 @@ transport preserves such failures without retry or unknown-mutation wrapping.
 `DavException` is extensible so applications can retain typed review details.
 Unproven write failures still require remote reconciliation. Nextcloud Login
 Flow endpoints and canonical handoffs remain inside the configured installation.
+
+See [Releasing](docs/releasing.md) for the release process.
